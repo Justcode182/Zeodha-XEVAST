@@ -1,0 +1,285 @@
+/* ============================================
+   BuyActionWindow / TradeWindow Styles
+   ============================================ */
+
+/* Overlay */
+.buy-action-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 32px;
+  animation: overlayFadeIn 0.2s ease-out;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Window container */
+#buy-window {
+  background: #1a1d2e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  width: 440px;
+  max-width: 95vw;
+  padding: 0;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+  animation: slideUp 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Header */
+.buy-window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stock-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e8eaed;
+  margin-right: 10px;
+  letter-spacing: 0.3px;
+}
+
+.mode-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.mode-buy {
+  background: rgba(91, 141, 239, 0.15);
+  color: #5b8def;
+}
+
+.mode-sell {
+  background: rgba(235, 91, 60, 0.15);
+  color: #eb5b3c;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #5f6580;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+.close-btn:hover {
+  background: rgba(255,255,255,0.06);
+  color: #e8eaed;
+}
+
+/* Order Type Tabs */
+.order-type-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 20px 0;
+}
+
+.order-tab {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #7a8099;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.order-tab:hover {
+  border-color: rgba(255,255,255,0.15);
+  color: #c0c6d4;
+}
+.order-tab.active {
+  background: rgba(91, 141, 239, 0.12);
+  border-color: rgba(91, 141, 239, 0.35);
+  color: #5b8def;
+  font-weight: 600;
+}
+
+/* Product Type Tabs */
+.product-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 20px 12px;
+}
+
+.product-tab {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #7a8099;
+  padding: 3px 12px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.product-tab:hover {
+  border-color: rgba(255,255,255,0.12);
+  color: #c0c6d4;
+}
+.product-tab.active {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.18);
+  color: #e8eaed;
+  font-weight: 600;
+}
+
+/* Input Section */
+.regular-order {
+  padding: 0 20px 12px;
+}
+
+.inputs {
+  display: flex;
+  gap: 16px;
+}
+
+.inputs fieldset {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 4px 12px 10px;
+  background: rgba(255,255,255,0.02);
+  transition: border-color 0.15s;
+}
+.inputs fieldset:focus-within {
+  border-color: rgba(91, 141, 239, 0.5);
+}
+
+.inputs fieldset legend {
+  color: #7a8099;
+  font-size: 0.7rem;
+  padding: 0 4px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.inputs input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e8eaed;
+  font-size: 1rem;
+  width: 100%;
+  font-family: inherit;
+  font-weight: 500;
+}
+.inputs input:disabled {
+  cursor: not-allowed;
+}
+
+/* Status Messages */
+.order-status {
+  margin: 0 20px 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-success {
+  background: rgba(0, 208, 156, 0.1);
+  color: #00d09c;
+  border: 1px solid rgba(0, 208, 156, 0.2);
+}
+
+.status-error {
+  background: rgba(235, 91, 60, 0.1);
+  color: #eb5b3c;
+  border: 1px solid rgba(235, 91, 60, 0.2);
+}
+
+/* Footer Buttons */
+.buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0,0,0,0.15);
+}
+
+.margin-info {
+  font-size: 0.75rem;
+  color: #7a8099;
+}
+.margin-info strong {
+  color: #c0c6d4;
+}
+
+.buttons > div {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  padding: 8px 22px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.btn-blue {
+  background: #5b8def;
+  color: #fff;
+}
+.btn-blue:hover:not(:disabled) {
+  background: #4a7de0;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(91,141,239,0.4);
+}
+
+.btn-red {
+  background: #eb5b3c;
+  color: #fff;
+}
+.btn-red:hover:not(:disabled) {
+  background: #d94e31;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(235,91,60,0.4);
+}
+
+.btn-grey {
+  background: rgba(255,255,255,0.06);
+  color: #9aa0b2;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.btn-grey:hover {
+  background: rgba(255,255,255,0.1);
+  color: #e8eaed;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}

@@ -1,0 +1,22 @@
+# Keep machine-specific settings and deployment state out of GitHub.
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.key
+*.pem
+*.log
+*.pid
+.DS_Store
+Thumbs.db
+node_modules/
+build/
+dist/
+.next/
+.wrangler/
+.sites-runtime/
+outputs/
+.openai/
+.codex/
+.agents/
+.aws/

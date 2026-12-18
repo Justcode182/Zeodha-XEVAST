@@ -1,0 +1,15 @@
+{
+  "name": "zerodha-clone-root",
+  "version": "1.0.0",
+  "description": "Root package to run all services concurrently",
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\" \"npm run start:dashboard\"",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install && cd ../dashboard && npm install",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "start:dashboard": "cd dashboard && npm start"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

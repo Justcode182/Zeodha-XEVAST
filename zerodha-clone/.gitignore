@@ -1,0 +1,23 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc
+
+# Dependencies and generated output
+node_modules/
+build/
+dist/
+coverage/
+.cache/
+
+# Local processes and editor files
+*.log
+*.pid
+codex-run-localhost.cmd
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
